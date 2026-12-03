@@ -1,0 +1,561 @@
+{
+  "entrySpaceId": "e31bc146-cfa6-4571-b8a6-0079ca898a7b",
+  "inreTimeline": {
+    "duration": 5,
+    "fps": 30,
+    "loop": true,
+    "autoplay": true,
+    "items": [
+      {
+        "object": "a5bb0a1a-7f22-4124-a959-6f964d9412c5",
+        "tracks": [
+          {
+            "property": "rotation.y",
+            "keys": [
+              {
+                "time": 0,
+                "value": -91.05
+              },
+              {
+                "time": 0.09309999999403076,
+                "value": -91.04637431114553
+              },
+              {
+                "time": 2.5,
+                "value": 88.95
+              },
+              {
+                "time": 5,
+                "value": 268.95
+              }
+            ]
+          },
+          {
+            "property": "rotation.z",
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 0.09309999999403076,
+                "value": -8.925363425533138
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "objects": {
+    "20988944-1a87-46a7-9904-ee52808a7f2a": {
+      "components": {
+        "__inre_aparicion__": {
+          "id": "__inre_aparicion__",
+          "name": "inre-aparicion",
+          "parameters": {
+            "cubo": 0.65,
+            "demora": 0.16,
+            "esGltf": true,
+            "esTextura": false,
+            "esVideo": false
+          }
+        },
+        "__inre_lod__": {
+          "id": "__inre_lod__",
+          "name": "inre-lod-adaptativo",
+          "parameters": {
+            "bias": 1,
+            "manifestUrl": "assets/models/triangulo_2_Cubo002/manifest.json",
+            "manualLevel": 0,
+            "mode": "auto"
+          }
+        }
+      },
+      "geometry": null,
+      "gltfModel": {
+        "src": {
+          "type": "asset",
+          "asset": "assets/models/triangulo_2_Cubo002/lod0.glb"
+        },
+        "animationClip": "",
+        "loop": true
+      },
+      "id": "20988944-1a87-46a7-9904-ee52808a7f2a",
+      "material": null,
+      "name": "Cubo002",
+      "order": 2.390012507707365,
+      "parentId": "a5bb0a1a-7f22-4124-a959-6f964d9412c5",
+      "position": [
+        0.03903007507324219,
+        9.260262727737427,
+        4.76837158203125e-7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "3de3a0d3-2aa4-455e-9a28-9650738c1420": {
+      "components": {},
+      "geometry": null,
+      "id": "3de3a0d3-2aa4-455e-9a28-9650738c1420",
+      "light": {
+        "type": "directional",
+        "intensity": 1
+      },
+      "material": null,
+      "name": "Luz direccional",
+      "order": 2.5,
+      "parentId": "e31bc146-cfa6-4571-b8a6-0079ca898a7b",
+      "position": [
+        20,
+        50,
+        10
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "6b19f300-1906-440f-8136-7ba62f0dbfc0": {
+      "components": {},
+      "geometry": null,
+      "id": "6b19f300-1906-440f-8136-7ba62f0dbfc0",
+      "light": {
+        "type": "ambient"
+      },
+      "material": null,
+      "name": "Luz ambiental",
+      "order": 1.5,
+      "parentId": "e31bc146-cfa6-4571-b8a6-0079ca898a7b",
+      "position": [
+        10,
+        5,
+        5
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "7fcab1b5-93ea-4203-b498-359f84d1215f": {
+      "components": {
+        "__inre_aparicion__": {
+          "id": "__inre_aparicion__",
+          "name": "inre-aparicion",
+          "parameters": {
+            "cubo": 0.65,
+            "demora": 0.4,
+            "esGltf": true,
+            "esTextura": false,
+            "esVideo": false
+          }
+        },
+        "__inre_lod__": {
+          "id": "__inre_lod__",
+          "name": "inre-lod-adaptativo",
+          "parameters": {
+            "bias": 1,
+            "manifestUrl": "assets/models/triangulo_2_Esfera001/manifest.json",
+            "manualLevel": 0,
+            "mode": "auto"
+          }
+        }
+      },
+      "geometry": null,
+      "gltfModel": {
+        "src": {
+          "type": "asset",
+          "asset": "assets/models/triangulo_2_Esfera001/lod0.glb"
+        },
+        "animationClip": "",
+        "loop": true
+      },
+      "id": "7fcab1b5-93ea-4203-b498-359f84d1215f",
+      "material": null,
+      "name": "Esfera001",
+      "order": 5.390012507707365,
+      "parentId": "a5bb0a1a-7f22-4124-a959-6f964d9412c5",
+      "position": [
+        2.5430045127868652,
+        8.375111818313599,
+        -2.682209014892578e-7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "8421f451-3860-4f33-bc36-0b7c1182e734": {
+      "components": {
+        "__inre_aparicion__": {
+          "id": "__inre_aparicion__",
+          "name": "inre-aparicion",
+          "parameters": {
+            "cubo": 0.65,
+            "demora": 0.24,
+            "esGltf": true,
+            "esTextura": false,
+            "esVideo": false
+          }
+        },
+        "__inre_lod__": {
+          "id": "__inre_lod__",
+          "name": "inre-lod-adaptativo",
+          "parameters": {
+            "bias": 1,
+            "manifestUrl": "assets/models/triangulo_2_Cubo003/manifest.json",
+            "manualLevel": 0,
+            "mode": "auto"
+          }
+        }
+      },
+      "geometry": null,
+      "gltfModel": {
+        "src": {
+          "type": "asset",
+          "asset": "assets/models/triangulo_2_Cubo003/lod0.glb"
+        },
+        "animationClip": "",
+        "loop": true
+      },
+      "id": "8421f451-3860-4f33-bc36-0b7c1182e734",
+      "material": null,
+      "name": "Cubo003",
+      "order": 3.390012507707365,
+      "parentId": "a5bb0a1a-7f22-4124-a959-6f964d9412c5",
+      "position": [
+        -0.08160191774368286,
+        8.346940040588379,
+        -9.5367431640625e-7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "9a8298b4-854e-4259-ad99-54e3fe84bc79": {
+      "components": {
+        "__inre_aparicion__": {
+          "id": "__inre_aparicion__",
+          "name": "inre-aparicion",
+          "parameters": {
+            "cubo": 0.65,
+            "demora": 0.32,
+            "esGltf": true,
+            "esTextura": false,
+            "esVideo": false
+          }
+        },
+        "__inre_lod__": {
+          "id": "__inre_lod__",
+          "name": "inre-lod-adaptativo",
+          "parameters": {
+            "bias": 1,
+            "manifestUrl": "assets/models/triangulo_2_Esfera/manifest.json",
+            "manualLevel": 0,
+            "mode": "auto"
+          }
+        }
+      },
+      "geometry": null,
+      "gltfModel": {
+        "src": {
+          "type": "asset",
+          "asset": "assets/models/triangulo_2_Esfera/lod0.glb"
+        },
+        "animationClip": "",
+        "loop": true
+      },
+      "id": "9a8298b4-854e-4259-ad99-54e3fe84bc79",
+      "material": null,
+      "name": "Esfera",
+      "order": 4.390012507707365,
+      "parentId": "a5bb0a1a-7f22-4124-a959-6f964d9412c5",
+      "position": [
+        2.045677423477173,
+        8.37511134147644,
+        -5.364418029785156e-7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "a5bb0a1a-7f22-4124-a959-6f964d9412c5": {
+      "components": {
+        "8368938b-ed8c-4b0f-96e5-f808fd9c36f6": {
+          "id": "8368938b-ed8c-4b0f-96e5-f808fd9c36f6",
+          "name": "tap-info",
+          "parameters": {
+            "message": "Aprenderás los fundamentos del diseño, la comunicación visual, el dibujo y la fotografía. Comenzarás a explorar cómo transformar tus ideas en imágenes y mensajes.",
+            "title": "Diseño y comunicación visual"
+          }
+        },
+        "996bca1d-704e-4bb9-9f86-10f6dd2a8de2": {
+          "id": "996bca1d-704e-4bb9-9f86-10f6dd2a8de2",
+          "name": "inre-animacion",
+          "parameters": {
+            "autoplay": true,
+            "bucle": true,
+            "duracion": 5,
+            "pistas": "[{\"property\":\"rotation.y\",\"keys\":[{\"time\":0,\"value\":-91.05},{\"time\":0.09309999999403076,\"value\":-91.04637431114553},{\"time\":2.5,\"value\":88.95},{\"time\":5,\"value\":268.95}]},{\"property\":\"rotation.z\",\"keys\":[{\"time\":0,\"value\":0},{\"time\":0.09309999999403076,\"value\":-8.925363425533138}]}]",
+            "pivoteX": 0,
+            "pivoteY": 0,
+            "pivoteZ": 0,
+            "tramos": "[]",
+            "velocidad": 1
+          }
+        }
+      },
+      "geometry": null,
+      "id": "a5bb0a1a-7f22-4124-a959-6f964d9412c5",
+      "material": null,
+      "name": "triangulo_2",
+      "order": 0.37411748121504573,
+      "parentId": "c376f9af-ded3-42c1-b7ca-f4ad576bc636",
+      "position": [
+        -0.005,
+        -0.546,
+        0.28
+      ],
+      "rotation": [
+        0.05080934542466803,
+        -0.7117221446710889,
+        -0.05930998347900547,
+        0.6981062419589318
+      ],
+      "scale": [
+        0.052,
+        0.052,
+        0.052
+      ]
+    },
+    "c376f9af-ded3-42c1-b7ca-f4ad576bc636": {
+      "components": {},
+      "geometry": null,
+      "id": "c376f9af-ded3-42c1-b7ca-f4ad576bc636",
+      "imageTarget": {
+        "name": "Recurso_3"
+      },
+      "material": null,
+      "name": "Marcador · Recurso_3",
+      "order": 3.5,
+      "parentId": "e31bc146-cfa6-4571-b8a6-0079ca898a7b",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "d34b5a0b-dd7d-4b22-a1f7-4446306ccfea": {
+      "components": {
+        "__inre_aparicion__": {
+          "id": "__inre_aparicion__",
+          "name": "inre-aparicion",
+          "parameters": {
+            "cubo": 0.65,
+            "demora": 0,
+            "esGltf": true,
+            "esTextura": false,
+            "esVideo": false
+          }
+        },
+        "__inre_lod__": {
+          "id": "__inre_lod__",
+          "name": "inre-lod-adaptativo",
+          "parameters": {
+            "bias": 1,
+            "manifestUrl": "assets/models/triangulo_2_Cubo/manifest.json",
+            "manualLevel": 0,
+            "mode": "auto"
+          }
+        }
+      },
+      "geometry": null,
+      "gltfModel": {
+        "src": {
+          "type": "asset",
+          "asset": "assets/models/triangulo_2_Cubo/lod0.glb"
+        },
+        "animationClip": "",
+        "loop": true
+      },
+      "id": "d34b5a0b-dd7d-4b22-a1f7-4446306ccfea",
+      "material": null,
+      "name": "Cubo",
+      "order": 0.39001250770736506,
+      "parentId": "a5bb0a1a-7f22-4124-a959-6f964d9412c5",
+      "position": [
+        -0.9809915125370026,
+        9.357239246368408,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "d43ee2d3-d972-48ce-aafc-7b6598e734d5": {
+      "components": {
+        "__inre_aparicion__": {
+          "id": "__inre_aparicion__",
+          "name": "inre-aparicion",
+          "parameters": {
+            "cubo": 0.65,
+            "demora": 0.08,
+            "esGltf": true,
+            "esTextura": false,
+            "esVideo": false
+          }
+        },
+        "__inre_lod__": {
+          "id": "__inre_lod__",
+          "name": "inre-lod-adaptativo",
+          "parameters": {
+            "bias": 1,
+            "manifestUrl": "assets/models/triangulo_2_Cubo001/manifest.json",
+            "manualLevel": 0,
+            "mode": "auto"
+          }
+        }
+      },
+      "geometry": null,
+      "gltfModel": {
+        "src": {
+          "type": "asset",
+          "asset": "assets/models/triangulo_2_Cubo001/lod0.glb"
+        },
+        "animationClip": "",
+        "loop": true
+      },
+      "id": "d43ee2d3-d972-48ce-aafc-7b6598e734d5",
+      "material": null,
+      "name": "Cubo001",
+      "order": 1.390012507707365,
+      "parentId": "a5bb0a1a-7f22-4124-a959-6f964d9412c5",
+      "position": [
+        -0.08596718311309814,
+        8.522872686386108,
+        1.1920928955078125e-7
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "ff0dd79c-fcf2-4461-b8c8-77785887a54c": {
+      "camera": {
+        "type": "perspective",
+        "fov": 60,
+        "nearClip": 0.01,
+        "farClip": 1000,
+        "xr": {
+          "xrCameraType": "world",
+          "phone": "AR",
+          "desktop": "disabled",
+          "headset": "disabled",
+          "direction": "back"
+        }
+      },
+      "components": {},
+      "geometry": null,
+      "id": "ff0dd79c-fcf2-4461-b8c8-77785887a54c",
+      "material": null,
+      "name": "Cámara",
+      "order": 0.5,
+      "parentId": "e31bc146-cfa6-4571-b8a6-0079ca898a7b",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "spaces": {
+    "e31bc146-cfa6-4571-b8a6-0079ca898a7b": {
+      "activeCamera": "ff0dd79c-fcf2-4461-b8c8-77785887a54c",
+      "id": "e31bc146-cfa6-4571-b8a6-0079ca898a7b",
+      "name": "Espacio principal"
+    }
+  }
+}
