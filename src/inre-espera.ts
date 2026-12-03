@@ -6,7 +6,7 @@
  * lienzo. Si algo falla dentro, se retira sola para no dejar la pantalla tapada.
  */
 
-const MARCADORES = ["Recurso_3"]
+const MARCADORES = ["Recurso_3","Recurso_4","Recurso_5","Recurso_6","Recurso_7","Recurso_8","Recurso_9","Recurso_10","Recurso_11"]
 
 /**
  * Cuenta las descargas en curso de archivos del proyecto (assets/ o blobs) para

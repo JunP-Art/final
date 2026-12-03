@@ -1,5 +1,13 @@
 import * as ecs from '@8thwall/ecs'
 import marcador0 from '../image-targets/Recurso_3.json'
+import marcador1 from '../image-targets/Recurso_4.json'
+import marcador2 from '../image-targets/Recurso_5.json'
+import marcador3 from '../image-targets/Recurso_6.json'
+import marcador4 from '../image-targets/Recurso_7.json'
+import marcador5 from '../image-targets/Recurso_8.json'
+import marcador6 from '../image-targets/Recurso_9.json'
+import marcador7 from '../image-targets/Recurso_10.json'
+import marcador8 from '../image-targets/Recurso_11.json'
 
 /**
  * Carga los marcadores de imagen en el motor, y se queda vigilando que sigan puestos.
@@ -47,7 +55,7 @@ interface XrEngine {
 
 const engine = (): XrEngine | undefined => (window as unknown as {XR8?: XrEngine}).XR8
 
-const marcadores: unknown[] = [marcador0]
+const marcadores: unknown[] = [marcador0, marcador1, marcador2, marcador3, marcador4, marcador5, marcador6, marcador7, marcador8]
 
 /**
  * Cuántos marcadores se cargan en el primer paso.
@@ -64,7 +72,7 @@ const marcadores: unknown[] = [marcador0]
  * │ 8th Wall: «only loading image targets when you need them».                  │
  * └─────────────────────────────────────────────────────────────────────────────┘
  */
-const SEMILLA = 1
+const SEMILLA = 3
 
 /**
  * Los que el navegador ha conseguido cargar. Es la lista que ve el motor: uno cuya

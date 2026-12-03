@@ -1,125 +1,108 @@
 import * as ecs from '@8thwall/ecs'
-import * as THREE from 'three'
 
-const instances = []
-let tapped = false
+const TEXTOS: Record<string, string> = {
+  Recurso_3: 'Aprenderás los fundamentos del diseño, la comunicación visual, el dibujo y la fotografía. Comenzarás a explorar cómo transformar tus ideas en imágenes y mensajes.',
+  Recurso_4: 'Descubrirás cómo las formas, los colores y las estructuras de la naturaleza pueden inspirar proyectos creativos. Fortalecerás tus habilidades de dibujo, fotografía y diseño digital.',
+}
 
-const camOf = (world) => (world && world.three && world.three.camera) || null
+const cards: Record<string, HTMLDivElement> = {}
 
-const rootOf = (world, eid) => {
-  try {
-    const comp = ecs.Threejs.get(world, eid)
-    if (!comp) return null
-    return comp.object3D || comp
-  } catch (e) {
-    return null
+const crear = (key: string): HTMLDivElement => {
+  let el = cards[key]
+  if (!el) {
+    el = document.createElement('div')
+    el.style.position = 'fixed'
+    el.style.left = '50%'
+    el.style.transform = 'translateX(-50%)'
+    el.style.bottom = '24px'
+    el.style.zIndex = '2147483000'
+    el.style.maxWidth = '320px'
+    el.style.padding = '12px 16px'
+    el.style.borderRadius = '14px'
+    el.style.background = 'rgba(20,16,32,0.94)'
+    el.style.color = '#ffffff'
+    el.style.font = '14px/1.45 system-ui, sans-serif'
+    el.style.boxShadow = '0 8px 24px rgba(0,0,0,0.55)'
+    el.style.border = '1px solid rgba(255,255,255,0.22)'
+    el.style.textAlign = 'center'
+    el.style.pointerEvents = 'none'
+    el.style.whiteSpace = 'normal'
+    el.style.transition = 'opacity 0.18s'
+    el.style.opacity = '0'
+    el.style.visibility = 'hidden'
+    document.body.appendChild(el)
+    cards[key] = el
   }
+  return el
 }
 
-const hideCard = (item) => {
-  item.open = false
-  item.el.style.display = 'none'
+const mostrar = (key: string, texto: string) => {
+  if (!key) return
+  const el = crear(key)
+  el.textContent = texto || TEXTOS[key] || key
+  el.style.opacity = '1'
+  el.style.visibility = 'visible'
 }
 
-const showCard = (item) => {
-  instances.forEach((other) => {
-    if (other.eid !== item.eid) hideCard(other)
-  })
-  item.open = true
-  item.el.style.display = 'block'
+const ocultar = (key: string) => {
+  const el = cards[key]
+  if (!el) return
+  el.style.opacity = '0'
+  el.style.visibility = 'hidden'
 }
 
-const bindTap = (world) => {
-  if (tapped) return
-  tapped = true
-  const raycaster = new THREE.Raycaster()
-  const point = new THREE.Vector2()
-  const handle = (ev) => {
-    const camera = camOf(world)
-    if (!camera) return
-    const dom = (world.three && world.three.renderer && world.three.renderer.domElement) || document.querySelector('canvas')
-    if (!dom) return
-    const rect = dom.getBoundingClientRect()
-    if (!rect.width || !rect.height) return
-    point.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1
-    point.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1
-    raycaster.setFromCamera(point, camera)
-    let hit = null
-    let dist = Infinity
-    instances.forEach((item) => {
-      if (!item.root) item.root = rootOf(world, item.eid)
-      if (!item.root) return
-      const hits = raycaster.intersectObject(item.root, true)
-      if (hits.length && hits[0].distance < dist) {
-        dist = hits[0].distance
-        hit = item
-      }
-    })
-    if (!hit) {
-      instances.forEach((item) => hideCard(item))
-      return
-    }
-    if (hit.open) hideCard(hit)
-    else showCard(hit)
-  }
-  window.addEventListener('pointerup', handle, true)
+const leerNombre = (ev: any): string => {
+  const d = ev && (ev.data || ev.detail || ev)
+  if (!d) return ''
+  return d.name || d.targetName || d.imageTargetName || ''
 }
 
 ecs.registerComponent({
   name: 'tap-info',
   schema: {
-    title: ecs.string,
-    message: ecs.string,
+    target: ecs.string,
+    text: ecs.string,
   },
   schemaDefaults: {
-    title: 'Informacion',
-    message: 'Texto de ejemplo. Edita este mensaje en los parametros del componente.',
+    target: '',
+    text: '',
   },
   add: (world, component) => {
-    const { eid } = component
-    const title = (component.schema && component.schema.title) || 'Informacion'
-    const message = (component.schema && component.schema.message) || ''
-
-    const el = document.createElement('div')
-    el.style.position = 'fixed'
-    el.style.left = '50%'
-    el.style.bottom = '8%'
-    el.style.transform = 'translateX(-50%)'
-    el.style.maxWidth = '80vw'
-    el.style.padding = '16px 18px'
-    el.style.background = 'rgba(20,18,32,0.92)'
-    el.style.color = '#ffffff'
-    el.style.fontFamily = 'system-ui, sans-serif'
-    el.style.fontSize = '14px'
-    el.style.lineHeight = '1.4'
-    el.style.borderRadius = '12px'
-    el.style.border = '1px solid rgba(255,255,255,0.2)'
-    el.style.boxShadow = '0 8px 24px rgba(0,0,0,0.35)'
-    el.style.display = 'none'
-    el.style.zIndex = '9999'
-    el.style.pointerEvents = 'none'
-
-    const titleEl = document.createElement('div')
-    titleEl.style.fontWeight = '700'
-    titleEl.style.fontSize = '15px'
-    titleEl.style.marginBottom = '6px'
-    titleEl.textContent = title
-
-    const msgEl = document.createElement('div')
-    msgEl.textContent = message
-
-    el.appendChild(titleEl)
-    el.appendChild(msgEl)
-    document.body.appendChild(el)
-
-    instances.push({ eid, el, root: rootOf(world, eid), open: false })
-    bindTap(world)
+    const data: any = (component && (component as any).data) || {}
+    const key: string = data.target || ''
+    const texto: string = data.text || TEXTOS[key] || ''
+    if (!key) return
+    crear(key)
+    const onFound = (ev: any) => {
+      const n = leerNombre(ev)
+      if (!n || n === key) mostrar(key, texto)
+    }
+    const onLost = (ev: any) => {
+      const n = leerNombre(ev)
+      if (!n || n === key) ocultar(key)
+    }
+    window.addEventListener('reality.imagefound', onFound)
+    window.addEventListener('xrimagefound', onFound)
+    window.addEventListener('reality.imagefound:' + key, onFound)
+    window.addEventListener('reality.imagelost', onLost)
+    window.addEventListener('xrimagelost', onLost)
+    window.addEventListener('reality.imagelost:' + key, onLost)
+    const eventos: any = (world as any).events
+    if (eventos && eventos.addListener) {
+      try {
+        eventos.addListener((component as any).eid, 'reality.imagefound', onFound)
+        eventos.addListener((component as any).eid, 'reality.imagelost', onLost)
+      } catch (e) {
+        console.log('tap-info listeners no disponibles')
+      }
+    }
   },
-  remove: (world, component) => {
-    const i = instances.findIndex((item) => item.eid === component.eid)
-    if (i >= 0) {
-      instances[i].el.remove()
-      instances.splice(i, 1)
+  remove: () => {
+    const claves = Object.keys(cards)
+    let i = 0
+    while (i < claves.length) {
+      ocultar(claves[i])
+      i += 1
     }
   },
 })
